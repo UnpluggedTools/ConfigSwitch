@@ -3,9 +3,13 @@
 class ConfigSwitch extends WireData implements Module {
     public static function getModuleInfo() {
         return [
-            'title' => 'Config Switch', 'version' => '0.1.1', 'author' => 'Unplugged',
+            'title' => 'Config Switch',
+            'version' => '0.1.2',
+            'author' => 'Unplugged',
             'summary' => 'Switch admin debug and module installation options for your session under Modules > New.',
-            'autoload' => 'template=admin', 'singular' => true, 'icon' => 'toggle-on',
+            'autoload' => 'template=admin',
+            'singular' => true,
+            'icon' => 'toggle-on',
             'requires' => ['ProcessWire>=3.0.210', 'PHP>=7.4']
         ];
     }
@@ -62,10 +66,12 @@ class ConfigSwitch extends WireData implements Module {
         $w = $this->wire();
         if (!$w->user->isSuperuser() || strpos((string)$event->return, 'tab_new_modules') === false) return;
         $base = $w->config->urls->ConfigSwitch;
-        $w->config->styles->add($base.'switch.css?v=011');
-        $w->config->scripts->add($base.'switch.js?v=011');
-        $sv = $w->user->language && preg_match('/^(sv|swe|swedish|svenska)([-_ ]|$)/iu', (string)$w->user->language->name)
-            || ($w->user->language && in_array(strtolower((string)$w->user->language->title), ['svenska','swedish','sv'], true));
+        $w->config->styles->add($base.'switch.css?v=012');
+        $w->config->scripts->add($base.'switch.js?v=012');
+        // Match the language rendered by the admin theme, even on multilingual sites.
+        $theme = $w->adminTheme ?? null;
+        $lang = $theme ? $theme->_('en') : 'en';
+        $sv = preg_match('/^sv(?:[-_]|$)/i', (string)$lang);
         $labels = $sv ? ['Debug','Modulkatalog','URL','ZIP-fil'] : ['Debug','Directory','URL','Upload'];
         // Keep our POST separate from ProcessModule's upload form.
         $out = '<form method="post" id="cs-session" hidden>'.$w->session->CSRF->renderInput('ConfigSwitch').'</form>';

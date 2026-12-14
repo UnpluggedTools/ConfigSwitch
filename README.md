@@ -2,7 +2,7 @@
 
 Enable ZIP uploads for one admin session, install a trusted module, then restore your site settings. Config Switch puts four switches at the top of **Modules → New**. It never writes to `site/config.php`.
 
-**0.1.1 beta** · by **Unplugged** · English and Swedish
+**0.1.2 beta** · by **Unplugged** · English and Swedish
 
 ## Installation
 
@@ -33,7 +33,7 @@ For a ZIP install, turn on **Upload** only. Install the module using ProcessWire
 - Installation methods can be enabled even when disabled in site configuration. Do not install Config Switch where those restrictions must be enforced. Only install code from sources you trust.
 - The switches show the configuration flags. ProcessWire still checks filesystem permissions, ZIP support and other server requirements.
 - Debug does not reconfigure early startup, PHP error reporting or public page requests. If site-wide debug is already on, switching it off here does not turn it off for visitors.
-- The interface follows the account language for Swedish and otherwise uses English. JavaScript is required.
+- The switches use Swedish when the admin theme reports Swedish and English otherwise. JavaScript is required.
 
 ## Removal
 
