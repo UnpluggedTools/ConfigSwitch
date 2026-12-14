@@ -1,0 +1,12 @@
+#cs-controls:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;padding:12px 18px;background:#f6f9fc;color:#273d52;border-bottom:1px solid #d6e2ec;font-size:15px}
+#cs-controls strong{margin-right:8px}
+#cs-controls strong i{margin-right:5px}
+#cs-controls button{display:inline-flex;align-items:center;gap:9px;min-height:36px;font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:3px}
+#cs-controls button:hover{color:#00689c}
+#cs-controls button:focus-visible{outline:2px solid #00689c;outline-offset:2px}
+#cs-controls span{width:36px;height:20px;background:#798998;border-radius:20px;transition:background .15s}
+#cs-controls span:after{content:"";display:block;width:14px;height:14px;margin:3px;background:white;border-radius:50%}
+#cs-controls [aria-checked=true] span{background:#087e65}
+#cs-controls [aria-checked=true] span:after{transform:translateX(16px)}
+#cs-controls small{margin-left:auto;color:#536879}
+#cs-controls button:not([role]){font-size:14px;color:#24567e;text-decoration:underline;text-underline-offset:3px}
